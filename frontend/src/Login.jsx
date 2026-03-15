@@ -4,17 +4,21 @@ import './home.css';
 function Login({ onClose, onSubmit }) {
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+    setError('');
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!form.email || !form.password) {
       setError('Email dan password wajib diisi.');
       return;
     }
-    onSubmit(form, setError);
+    setLoading(true);
+    await onSubmit(form, setError);
+    setLoading(false);
   };
 
   return (
@@ -53,8 +57,13 @@ function Login({ onClose, onSubmit }) {
         </div>
 
         <div className="modal-footer">
-          <button className="btn-simpan" onClick={handleSubmit}> {/* ← fix */}
-            Login
+          <button
+            className="btn-simpan"
+            onClick={handleSubmit}
+            disabled={loading}
+            style={{ opacity: loading ? 0.7 : 1 }}
+          >
+            {loading ? 'Loading...' : 'Login'}
           </button>
         </div>
 

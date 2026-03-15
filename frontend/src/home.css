@@ -406,3 +406,37 @@
     margin: 0;
     text-align: center;
   }
+
+  /* Modal ukuran kecil untuk konfirmasi */
+.modal-card-sm {
+  max-width: 360px;
+}
+
+.modal-confirm-text {
+  font-size: 13px;
+  color: #555;
+  margin: 0;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.modal-confirm-text strong {
+  color: #111;
+}
+
+/* Tombol hapus konfirmasi */
+.btn-hapus-confirm {
+  background: #ef4444;
+  border: none;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-hapus-confirm:hover {
+  background: #dc2626;
+}
